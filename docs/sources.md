@@ -10,12 +10,12 @@ python -m tools.catalog source-status github
 python -m tools.catalog source-status --all
 ```
 
-`source` reads the local manifest and shows the vendor setup guide alongside the exact MCP Registry record when there is a pin. `source-status` reads the pinned and latest records from the official registry. It never connects to a connector endpoint, signs in, or changes a manifest. `--all` checks the publisher pins, currently Atlassian, GitHub, and PostHog.
+`source` reads the local manifest and shows the vendor setup guide alongside the exact MCP Registry record when there is a pin. `source-status` reads the pinned and latest records from the official registry. It never connects to a connector endpoint, signs in, or changes a manifest. `--all` checks every connector with a publisher pin.
 
 | Result | Meaning |
 | --- | --- |
-| `current` | Both records are active and list the exact endpoint, transport, and publisher repository. The latest version can differ from the pin. |
-| `review-required` | A record was deprecated or the publisher, endpoint, or transport differs. Check the vendor’s setup guide before updating the manifest or pin. |
+| `current` | Both records are active and list the exact endpoint, transport, and publisher repository, with the same required request headers. The latest version can differ from the pin. |
+| `review-required` | A record was deprecated or the publisher, endpoint, transport, or required request headers differ. Check the vendor’s setup guide before updating the manifest or pin. |
 | `unavailable` | The registry lookup or response validation failed. Retry before treating the entry as changed. |
 | `docs-only` | Use the vendor setup guide. This connector has no reviewed registry pin yet. |
 

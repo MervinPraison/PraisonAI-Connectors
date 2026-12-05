@@ -95,11 +95,25 @@ def inspect_record(record, source, requested_version):
     return server, official["status"], remotes
 
 
+def required_headers(remote):
+    headers = remote.get("headers", [])
+    if not isinstance(headers, list) or any(
+        not isinstance(header, dict)
+        or not isinstance(header.get("name"), str)
+        or not re.fullmatch(r"[!#$%&'*+.^_\x60|~0-9A-Za-z-]+", header["name"])
+        or not isinstance(header.get("isRequired", False), bool)
+        for header in headers
+    ):
+        raise ValueError("invalid registry remote headers")
+    return frozenset(header["name"].lower() for header in headers if header.get("isRequired"))
+
+
 def source_status(connector, source):
     result = source_details(connector, source)
     if not source:
         return {**result, "status": "docs-only"}
     result["latest_version"] = None
+    pinned_headers = None
     for version, label in ((source["version"], "pinned"), ("latest", "latest")):
         try:
             server, status, remotes = inspect_record(fetch_record(source["name"], version), source, version)
@@ -108,19 +122,28 @@ def source_status(connector, source):
         if label == "latest":
             result["latest_version"] = server["version"]
         repository = server.get("repository")
-        expected = f"https://github.com/{source['repository']}"
+        expected = f"https://github.com/{source['repository']}".casefold()
         if (
             not isinstance(repository, dict)
             or repository.get("source") != "github"
             or not isinstance(repository.get("url"), str)
-            or repository["url"].rstrip("/").casefold() != expected.casefold()
+            or repository["url"].rstrip("/").casefold() not in {expected, expected + ".git"}
         ):
             return {**result, "status": "review-required", "reason": f"{label} publisher repository differs"}
         if status != "active":
             return {**result, "status": "review-required", "reason": f"{label} record is {status}"}
-        if not any(
-            remote.get("type") == connector["transport"] and remote.get("url") == connector["url"]
-            for remote in remotes
-        ):
+        matching = [
+            remote for remote in remotes
+            if remote.get("type") == connector["transport"] and remote.get("url") == connector["url"]
+        ]
+        if not matching:
             return {**result, "status": "review-required", "reason": f"{label} record omits the reviewed endpoint"}
+        try:
+            headers = {required_headers(remote) for remote in matching}
+        except ValueError as exc:
+            return {**result, "status": "unavailable", "reason": f"{label} registry record: {exc}"}
+        if pinned_headers is None:
+            pinned_headers = headers
+        elif headers != pinned_headers:
+            return {**result, "status": "review-required", "reason": "required request headers changed"}
     return {**result, "status": "current"}

@@ -59,7 +59,7 @@ class SourceTests(unittest.TestCase):
 
     @patch("tools.sources.fetch_record")
     def test_version_advances_without_endpoint_drift(self, fetch):
-        second = record("1.1.0", latest=True)
+        second = record("1.1.0", repository="example/mcp.git", latest=True)
         second["server"]["remotes"].append({"type": "streamable-http", "url": "https://example.org/v2"})
         fetch.side_effect = [record(), second]
         result = source_status(CONNECTOR, SOURCE)
@@ -119,3 +119,17 @@ class SourceTests(unittest.TestCase):
         results = json.loads(output.getvalue())
         self.assertTrue(all(item["status"] == "unavailable" for item in results))
         self.assertEqual({item["id"] for item in results}, set(load_sources(ROOT, load_catalog(ROOT), load_json)))
+
+    @patch("tools.sources.fetch_record")
+    def test_required_header_drift_does_not_change_auth(self, fetch):
+        pinned = record()
+        pinned["server"]["remotes"][0]["headers"] = [{"name": "Authorization", "isSecret": True}]
+        latest = record("1.1.0", latest=True)
+        latest["server"]["remotes"][0]["headers"] = [
+            {"name": "authorization", "isSecret": True, "isRequired": True},
+        ]
+        fetch.side_effect = [pinned, latest]
+        result = source_status(CONNECTOR, SOURCE)
+        self.assertEqual(result["status"], "review-required")
+        self.assertIn("required request headers", result["reason"])
+        self.assertEqual(result["auth"], CONNECTOR["auth"])
