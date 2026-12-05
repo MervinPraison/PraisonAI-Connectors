@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "monday",
+  "label": "monday.com",
+  "description": "Find workspaces, project boards, and tasks in monday.com.",
+  "transport": "streamable-http",
+  "url": "https://mcp.monday.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp"
+}

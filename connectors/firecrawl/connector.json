@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "firecrawl",
+  "label": "Firecrawl",
+  "description": "Search the web, scrape public pages, and parse documents with Firecrawl’s keyless tools.",
+  "transport": "streamable-http",
+  "url": "https://mcp.firecrawl.dev/v2/mcp",
+  "auth": "none",
+  "docs_url": "https://docs.firecrawl.dev/mcp-server/keyless"
+}

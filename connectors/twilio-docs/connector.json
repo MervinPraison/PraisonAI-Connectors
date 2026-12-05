@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "twilio-docs",
+  "label": "Twilio Docs",
+  "description": "Search Twilio’s public developer documentation and look up product API details.",
+  "transport": "streamable-http",
+  "url": "https://mcp.twilio.com/docs",
+  "auth": "none",
+  "docs_url": "https://www.twilio.com/docs/ai/mcp"
+}

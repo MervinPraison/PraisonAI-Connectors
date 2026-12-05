@@ -1,6 +1,6 @@
 # Setup by assistant
 
-Choose a connector in the [catalog](../README.md), then extract `snippets.zip` from the [latest release](https://github.com/MervinPraison/PraisonAI-Connectors/releases/latest). For example, Cursor users can open `snippets/cursor/openai-docs.json`. In an existing Cursor settings file, place the `openai-docs` entry inside the existing `mcpServers` object alongside any other servers. If you are creating the file, use the whole snippet. OAuth and personal access token settings depend on the service and the client.
+Choose a connector in the [directory](catalog.md), then extract `snippets.zip` from the [latest release](https://github.com/MervinPraison/PraisonAI-Connectors/releases/latest). For example, Cursor users can open `snippets/cursor/openai-docs.json`. In an existing Cursor settings file, place the `openai-docs` entry inside the existing `mcpServers` object alongside any other servers. If you are creating the file, use the whole snippet. OAuth and personal access token settings depend on the service and the client. Follow the vendor setup link in the manifest for consent, client registration, or region selection.
 
 | Assistant | Config target | Native setup |
 | --- | --- | --- |
@@ -16,4 +16,15 @@ Choose a connector in the [catalog](../README.md), then extract `snippets.zip` f
 
 The GitHub remote connector requires a personal access token in Claude Code and Cursor according to GitHub's client guides. Follow the vendor's client-specific setup and keep the token in native secret settings or an environment variable referenced by the client. [GitHub MCP setup](https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/README.md)
 
-Generate an individual config fragment locally with `python -m tools.catalog render openai-docs claude-code` after installing `requirements.txt`. The command prints to the terminal. Add the entry through your assistant's settings. To remove a connector, remove its entry and sign out through the same assistant.
+If a connector in the source directory is newer than the latest release, generate its snippet from your checkout. For example, run `python -m tools.catalog render openai-docs claude-code` after installing `requirements.txt`. The command prints the snippet to the terminal. Add the entry through your assistant's settings. To remove a connector, remove its entry and sign out through the same assistant.
+
+## Add a connector by URL in PraisonAI
+
+If `praisonai connectors catalog` lacks a connector from this directory, open its manifest and use the `id` and `url` shown there. For example, to try the public Microsoft Learn connector:
+
+```sh
+praisonai connectors add microsoft-learn --url https://learn.microsoft.com/api/mcp
+praisonai connectors test microsoft-learn
+```
+
+For a manifest with `"auth": "oauth"`, include `--oauth` on the add command and then run `praisonai connectors auth` with its ID. The vendor may require your assistant's registered app or a regional endpoint. [Compatibility status](compatibility.md) records tested cases.

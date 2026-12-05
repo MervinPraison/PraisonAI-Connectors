@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "neon",
+  "label": "Neon",
+  "description": "Inspect Neon Postgres schemas, query development data, and manage projects and database branches.",
+  "transport": "streamable-http",
+  "url": "https://mcp.neon.tech/mcp",
+  "auth": "oauth",
+  "docs_url": "https://neon.com/docs/ai/neon-mcp-server"
+}

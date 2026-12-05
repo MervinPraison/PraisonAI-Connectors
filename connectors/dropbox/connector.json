@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "dropbox",
+  "label": "Dropbox",
+  "description": "Find and read the Dropbox files, folders, and Paper documents available to your account.",
+  "transport": "streamable-http",
+  "url": "https://mcp.dropbox.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://help.dropbox.com/integrations/connect-dropbox-mcp-server"
+}

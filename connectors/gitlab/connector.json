@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "gitlab",
+  "label": "GitLab",
+  "description": "Find GitLab.com projects, review merge requests, and check pipeline status.",
+  "transport": "streamable-http",
+  "url": "https://gitlab.com/api/v4/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.gitlab.com/user/model_context_protocol/mcp_server/"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "jotform",
+  "label": "Jotform",
+  "description": "Find forms and review submissions from the Jotform account you authorize.",
+  "transport": "streamable-http",
+  "url": "https://mcp.jotform.com",
+  "auth": "oauth",
+  "docs_url": "https://www.jotform.com/developers/mcp/"
+}

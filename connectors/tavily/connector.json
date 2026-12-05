@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "tavily",
+  "label": "Tavily",
+  "description": "Search the web and extract content from pages for research.",
+  "transport": "streamable-http",
+  "url": "https://mcp.tavily.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://github.com/tavily-ai/tavily-mcp"
+}

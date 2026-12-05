@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "apify",
+  "label": "Apify Actors",
+  "description": "Find and run Apify Actors for web search, scraping, and data extraction.",
+  "transport": "streamable-http",
+  "url": "https://mcp.apify.com",
+  "auth": "oauth",
+  "docs_url": "https://docs.apify.com/mcp"
+}

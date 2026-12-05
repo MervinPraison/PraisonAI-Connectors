@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "make",
+  "label": "Make",
+  "description": "Find and run the Make automation scenarios you share with your assistant.",
+  "transport": "streamable-http",
+  "url": "https://mcp.make.com",
+  "auth": "oauth",
+  "docs_url": "https://developers.make.com/mcp-server/connect-using-oauth"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "typeform",
+  "label": "Typeform",
+  "description": "Find forms and review responses for Typeform accounts on the default data center.",
+  "transport": "streamable-http",
+  "url": "https://api.typeform.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://www.typeform.com/developers/mcp/"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "supabase",
+  "label": "Supabase",
+  "description": "Work with Supabase databases, branches, and project settings. See the setup guide for project scoping and read-only SQL.",
+  "transport": "streamable-http",
+  "url": "https://mcp.supabase.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://supabase.com/docs/guides/ai-tools/mcp"
+}

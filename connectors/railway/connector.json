@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "railway",
+  "label": "Railway",
+  "description": "Find Railway projects and services and check their deployments and logs.",
+  "transport": "streamable-http",
+  "url": "https://mcp.railway.com",
+  "auth": "oauth",
+  "docs_url": "https://docs.railway.com/ai/mcp-server"
+}

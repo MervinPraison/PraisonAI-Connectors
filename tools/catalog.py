@@ -108,7 +108,7 @@ def render(manifest, target):
 
 
 def build(catalog, output):
-    payload = {"schema_version": 1, "connectors": list(catalog.values())}
+    payload = {"schema_version": 1, "connectors": [catalog[key] for key in sorted(catalog)]}
     files = {Path("catalog.json"): json_text(payload)}
     for connector_id, manifest in catalog.items():
         for target in TARGETS:

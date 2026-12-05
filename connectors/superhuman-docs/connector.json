@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "superhuman-docs",
+  "label": "Superhuman Docs",
+  "description": "Find and read the Superhuman docs and tables you authorize, including content formerly in Coda.",
+  "transport": "streamable-http",
+  "url": "https://docs.superhuman.com/apis/mcp",
+  "auth": "oauth",
+  "docs_url": "https://help.superhuman.com/hc/en-us/articles/46210076980365-Connect-to-the-Superhuman-Docs-MCP"
+}

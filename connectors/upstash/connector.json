@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "upstash",
+  "label": "Upstash",
+  "description": "Find the Redis, Vector, QStash, and other resources in your Upstash account.",
+  "transport": "streamable-http",
+  "url": "https://mcp.upstash.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://upstash.com/docs/agent-resources/mcp"
+}

@@ -3,6 +3,7 @@
 1. Create `connectors/<id>/connector.json` using an existing manifest as a template. Use a stable lowercase name such as `example-docs`.
 2. Link the vendor's setup guide and use the published HTTPS MCP endpoint. Set `auth` to `oauth` if the vendor requires native sign-in, or `none` if it documents public access.
 3. Run the commands below. Include the exact client version and transport if you test a live connection.
+4. Add the new manifest link to its category in the [connector directory](docs/catalog.md). Record a setup caveat there when users need a particular account scope, region, or client registration.
 
 ```sh
 python -m pip install -r requirements.txt

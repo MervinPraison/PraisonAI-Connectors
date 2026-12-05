@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "miro",
+  "label": "Miro",
+  "description": "Find team boards and read diagrams and notes in Miro.",
+  "transport": "streamable-http",
+  "url": "https://mcp.miro.com/",
+  "auth": "oauth",
+  "docs_url": "https://github.com/miroapp/miro-ai/blob/main/docs/getting-started/mcp-setup.md"
+}

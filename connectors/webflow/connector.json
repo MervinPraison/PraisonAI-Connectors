@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "webflow",
+  "label": "Webflow",
+  "description": "Find your Webflow sites, pages, and published or draft content.",
+  "transport": "streamable-http",
+  "url": "https://mcp.webflow.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://developers.webflow.com/mcp/reference/getting-started"
+}

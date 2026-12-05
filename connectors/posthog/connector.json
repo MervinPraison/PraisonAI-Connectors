@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "posthog",
+  "label": "PostHog",
+  "description": "Explore product usage, feature flags, and errors in your PostHog projects.",
+  "transport": "streamable-http",
+  "url": "https://mcp.posthog.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://posthog.com/docs/model-context-protocol"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "clickhouse",
+  "label": "ClickHouse Cloud",
+  "description": "Inspect database schemas and query data in MCP-enabled ClickHouse Cloud services.",
+  "transport": "streamable-http",
+  "url": "https://mcp.clickhouse.cloud/mcp",
+  "auth": "oauth",
+  "docs_url": "https://clickhouse.com/docs/products/cloud/features/ai-ml/remote-mcp"
+}

@@ -1,4 +1,6 @@
+import hashlib
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -26,6 +28,11 @@ class CatalogTests(unittest.TestCase):
         } <= self.catalog.keys())
         self.assertEqual(self.catalog["openai-docs"]["auth"], "none")
         self.assertEqual(self.catalog["linear"]["auth"], "oauth")
+
+    def test_directory_links_cover_each_connector_once(self):
+        guide = (ROOT / "docs" / "catalog.md").read_text(encoding="utf-8")
+        links = re.findall(r"\]\(\.\./connectors/([^/]+)/connector\.json\)", guide)
+        self.assertCountEqual(links, self.catalog.keys())
 
     def test_every_renderer_selects_the_host_endpoint_shape(self):
         for manifest in self.catalog.values():
@@ -89,11 +96,29 @@ class CatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as two:
             first, second = Path(one), Path(two)
             build(self.catalog, first)
-            build(self.catalog, second)
+            build(dict(reversed(self.catalog.items())), second)
             self.assertEqual(contents(first), contents(second))
-            self.assertIn("catalog.json", (first / "SHA256SUMS").read_text())
+            published = json.loads((first / "catalog.json").read_text(encoding="utf-8"))
+            self.assertEqual(published, {
+                "schema_version": 1,
+                "connectors": [self.catalog[key] for key in sorted(self.catalog)],
+            })
+            expected_checksums = [
+                f"{hashlib.sha256((first / name).read_bytes()).hexdigest()}  {name}"
+                for name in ("catalog.json", "snippets.zip")
+            ]
+            self.assertEqual((first / "SHA256SUMS").read_text().splitlines(), expected_checksums)
+            expected_snippets = {}
+            for connector_id, manifest in self.catalog.items():
+                for target in TARGETS:
+                    extension, rendered = render(manifest, target)
+                    expected_snippets[f"snippets/{target}/{connector_id}.{extension}"] = rendered.encode("utf-8")
             with ZipFile(first / "snippets.zip") as archive:
-                self.assertEqual(len(archive.namelist()), len(self.catalog) * len(TARGETS))
+                self.assertCountEqual(archive.namelist(), expected_snippets.keys())
+                for name, data in expected_snippets.items():
+                    with self.subTest(snippet=name):
+                        self.assertEqual(archive.read(name), data)
+                        self.assertEqual((first / name).read_bytes(), data)
 
     def test_reused_output_rejects_stale_snippets(self):
         with tempfile.TemporaryDirectory() as directory:

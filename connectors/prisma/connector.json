@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "prisma",
+  "label": "Prisma",
+  "description": "Manage Postgres databases, Compute deployments, and Object Storage in your Prisma workspace.",
+  "transport": "streamable-http",
+  "url": "https://mcp.prisma.io/mcp",
+  "auth": "oauth",
+  "docs_url": "https://www.prisma.io/docs/ai/tools/mcp-server"
+}

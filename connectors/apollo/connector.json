@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "apollo",
+  "label": "Apollo",
+  "description": "Find prospects and company information in your Apollo workspace.",
+  "transport": "streamable-http",
+  "url": "https://mcp.apollo.io/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.apollo.io/docs/apollo-mcp"
+}

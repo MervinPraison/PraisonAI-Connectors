@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "hugging-face",
+  "label": "Hugging Face",
+  "description": "Discover public models, datasets, papers, and Spaces on the Hugging Face Hub.",
+  "transport": "streamable-http",
+  "url": "https://huggingface.co/mcp",
+  "auth": "none",
+  "docs_url": "https://github.com/huggingface/hf-mcp-server"
+}

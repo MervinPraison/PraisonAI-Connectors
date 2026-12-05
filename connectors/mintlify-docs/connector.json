@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "mintlify-docs",
+  "label": "Mintlify Docs",
+  "description": "Search and read Mintlify’s public documentation for building and publishing docs sites.",
+  "transport": "streamable-http",
+  "url": "https://www.mintlify.com/docs/mcp",
+  "auth": "none",
+  "docs_url": "https://www.mintlify.com/library/mcp-server-documentation"
+}

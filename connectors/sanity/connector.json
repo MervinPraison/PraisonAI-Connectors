@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "sanity",
+  "label": "Sanity",
+  "description": "Find content and see how it is structured in your Sanity projects.",
+  "transport": "streamable-http",
+  "url": "https://mcp.sanity.io",
+  "auth": "oauth",
+  "docs_url": "https://www.sanity.io/docs/ai/mcp-server"
+}

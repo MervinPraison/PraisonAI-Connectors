@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "calendly",
+  "label": "Calendly",
+  "description": "Find event types, check availability, and manage scheduling in your Calendly account.",
+  "transport": "streamable-http",
+  "url": "https://mcp.calendly.com/",
+  "auth": "oauth",
+  "docs_url": "https://developer.calendly.com/docs/mcp/calendly-mcp-server"
+}

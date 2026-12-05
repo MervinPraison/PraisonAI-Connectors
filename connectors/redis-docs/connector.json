@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "redis-docs",
+  "label": "Redis Docs",
+  "description": "Search Redis documentation for commands, client examples, and deployment guides.",
+  "transport": "streamable-http",
+  "url": "https://redis.io/mcp",
+  "auth": "none",
+  "docs_url": "https://redis.io/docs/latest/develop/setup/build-with-an-agent/"
+}

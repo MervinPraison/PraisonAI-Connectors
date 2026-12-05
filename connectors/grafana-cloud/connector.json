@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "grafana-cloud",
+  "label": "Grafana Cloud",
+  "description": "Find dashboards and investigate metrics, logs, and alerts.",
+  "transport": "streamable-http",
+  "url": "https://mcp.grafana.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/"
+}

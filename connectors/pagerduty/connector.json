@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "pagerduty",
+  "label": "PagerDuty",
+  "description": "Find PagerDuty incidents, services, and on-call information for your account.",
+  "transport": "streamable-http",
+  "url": "https://mcp.pagerduty.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server"
+}

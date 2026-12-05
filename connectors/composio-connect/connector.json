@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "composio-connect",
+  "label": "Composio Connect",
+  "description": "Connect supported apps to your assistant and use actions from the app accounts you authorize.",
+  "transport": "streamable-http",
+  "url": "https://connect.composio.dev/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.composio.dev/docs/composio-connect"
+}

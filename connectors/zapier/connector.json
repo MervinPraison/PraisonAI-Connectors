@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "zapier",
+  "label": "Zapier MCP",
+  "description": "Use the app actions you enable in a Zapier MCP server.",
+  "transport": "streamable-http",
+  "url": "https://mcp.zapier.com/api/v1/connect",
+  "auth": "oauth",
+  "docs_url": "https://docs.zapier.com/mcp/get-started/connect/codex"
+}

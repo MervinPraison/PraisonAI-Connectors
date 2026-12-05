@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "exa",
+  "label": "Exa Search",
+  "description": "Search the public web and retrieve page content with Exa’s keyless search tools.",
+  "transport": "streamable-http",
+  "url": "https://mcp.exa.ai/mcp",
+  "auth": "none",
+  "docs_url": "https://exa.ai/mcp"
+}

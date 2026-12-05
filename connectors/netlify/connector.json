@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "netlify",
+  "label": "Netlify",
+  "description": "Find Netlify sites and check deploy status and build details.",
+  "transport": "streamable-http",
+  "url": "https://mcp.netlify.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/"
+}

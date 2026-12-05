@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "figma",
+  "label": "Figma",
+  "description": "Read Figma design and component context from the files your account can access.",
+  "transport": "streamable-http",
+  "url": "https://mcp.figma.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/"
+}

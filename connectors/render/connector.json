@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "render",
+  "label": "Render",
+  "description": "Find Render services and check deployment status, logs, and metrics.",
+  "transport": "streamable-http",
+  "url": "https://mcp.render.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://render.com/docs/mcp-server"
+}

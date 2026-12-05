@@ -4,7 +4,7 @@ A connector lets your AI assistant use an external service through Model Context
 
 ## Connect a service
 
-1. Choose a service from the list below.
+1. Choose a service in the [connector directory](docs/catalog.md) and note its connector ID.
 2. Download `snippets.zip` from the [latest release](https://github.com/MervinPraison/PraisonAI-Connectors/releases/latest), then select your assistant in [Setup by assistant](docs/install.md).
 3. Add the connection, sign in if required, then check that the service and its tools appear.
 4. Try a documented read-only request before enabling other actions.
@@ -19,6 +19,6 @@ praisonai connectors test openai-docs
 
 For a service that uses OAuth, use your assistant's normal sign-in. In PraisonAI that is `praisonai connectors auth <id>`. Stored credentials stay within that assistant.
 
-Browse the [connector folders](connectors/) or download `catalog.json` from [Releases](https://github.com/MervinPraison/PraisonAI-Connectors/releases). Each manifest names the service, links its setup guide, and records whether it needs sign-in.
+For a connector that is missing from your PraisonAI installation's catalog, use the [custom URL setup](docs/install.md#add-a-connector-by-url-in-praisonai). To download the machine-readable catalog, choose `catalog.json` in [Releases](https://github.com/MervinPraison/PraisonAI-Connectors/releases).
 
 [Compatibility status](docs/compatibility.md) · [Add a connector](CONTRIBUTING.md)
