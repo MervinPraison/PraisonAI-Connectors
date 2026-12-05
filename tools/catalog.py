@@ -10,6 +10,8 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 
 from jsonschema import Draft202012Validator
 
+from .sources import load_sources, source_details, source_status
+
 ROOT = Path(__file__).resolve().parents[1]
 DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.IGNORECASE | re.ASCII)
 DNS_SUFFIX = re.compile(r"[a-z]{2,63}|xn--[a-z0-9-]+", re.IGNORECASE | re.ASCII)
@@ -151,14 +153,30 @@ def main():
     renderer = commands.add_parser("render")
     renderer.add_argument("id")
     renderer.add_argument("target", choices=TARGETS)
+    commands.add_parser("source", help="show a connector's reviewed publisher sources").add_argument("id")
+    tracking = commands.add_parser("source-status", help="check pinned records in the official MCP Registry")
+    selection = tracking.add_mutually_exclusive_group(required=True)
+    selection.add_argument("id", nargs="?")
+    selection.add_argument("--all", action="store_true", help="check all connectors with registry pins")
     args = parser.parse_args()
     try:
         catalog = load_catalog(ROOT)
-        if args.command == "render":
+        sources = load_sources(ROOT, catalog, load_json)
+        if args.command == "source-status" and args.all:
+            results = [source_status(catalog[key], sources[key]) for key in sorted(sources)]
+            print(json_text(results), end="")
+            return int(any(result["status"] != "current" for result in results))
+        if args.command in {"render", "source", "source-status"}:
             if args.id not in catalog:
                 raise ValueError(f"unknown connector {args.id!r}. Available: {', '.join(catalog)}")
-            print(render(catalog[args.id], args.target)[1], end="")
-            return 0
+            connector = catalog[args.id]
+            if args.command == "render":
+                print(render(connector, args.target)[1], end="")
+                return 0
+            source = sources.get(args.id)
+            result = source_details(connector, source) if args.command == "source" else source_status(connector, source)
+            print(json_text(result), end="")
+            return int(result.get("status") in {"unavailable", "review-required"})
         if args.command == "build":
             build(catalog, args.output)
     except (OSError, ValueError) as exc:
