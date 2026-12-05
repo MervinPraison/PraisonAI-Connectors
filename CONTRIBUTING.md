@@ -1,0 +1,14 @@
+# Add a connector
+
+1. Create `connectors/<id>/connector.json` using an existing manifest as a template. Use a stable lowercase name such as `example-docs`.
+2. Link the vendor's setup guide and use the published HTTPS MCP endpoint. Set `auth` to `oauth` if the vendor requires native sign-in, or `none` if it documents public access.
+3. Run the commands below. Include the exact client version and transport if you test a live connection.
+
+```sh
+python -m pip install -r requirements.txt
+python -m tools.catalog check
+python -m unittest discover -s tests
+python -m tools.catalog build --output dist
+```
+
+The build writes `catalog.json`, snippets by platform, and `SHA256SUMS`. The catalog is sorted by connector ID and can be bundled in consumers for offline lookup. Credentials and host approval policies belong in client settings. Keep vendor branding and private setup information out of the manifests.

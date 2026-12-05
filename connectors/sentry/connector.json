@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "sentry",
+  "label": "Sentry",
+  "description": "Inspect issues and errors with Sentry MCP.",
+  "transport": "streamable-http",
+  "url": "https://mcp.sentry.dev/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.sentry.io/product/sentry-mcp/"
+}

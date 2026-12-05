@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "atlassian",
+  "label": "Atlassian",
+  "description": "Access Jira and Confluence context through Atlassian MCP.",
+  "transport": "streamable-http",
+  "url": "https://mcp.atlassian.com/v2/mcp",
+  "auth": "oauth",
+  "docs_url": "https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/"
+}

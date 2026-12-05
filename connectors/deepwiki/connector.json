@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "deepwiki",
+  "label": "DeepWiki",
+  "description": "Search public repository documentation with DeepWiki.",
+  "transport": "streamable-http",
+  "url": "https://mcp.deepwiki.com/mcp",
+  "auth": "none",
+  "docs_url": "https://docs.devin.ai/work-with-devin/deepwiki-mcp"
+}

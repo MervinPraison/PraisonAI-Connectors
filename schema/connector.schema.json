@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PraisonAI connector manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "label",
+    "description",
+    "transport",
+    "url",
+    "auth",
+    "docs_url"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 48
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "transport": {
+      "const": "streamable-http"
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "auth": {
+      "enum": [
+        "none",
+        "oauth"
+      ]
+    },
+    "docs_url": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

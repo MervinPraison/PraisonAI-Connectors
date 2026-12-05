@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "vercel",
+  "label": "Vercel",
+  "description": "Find project and deployment information through Vercel MCP.",
+  "transport": "streamable-http",
+  "url": "https://mcp.vercel.com",
+  "auth": "oauth",
+  "docs_url": "https://vercel.com/docs/mcp/vercel-mcp"
+}

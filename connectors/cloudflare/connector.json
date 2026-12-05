@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "cloudflare",
+  "label": "Cloudflare",
+  "description": "Access Cloudflare service context through Cloudflare MCP.",
+  "transport": "streamable-http",
+  "url": "https://mcp.cloudflare.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://developers.cloudflare.com/agents/model-context-protocol/"
+}

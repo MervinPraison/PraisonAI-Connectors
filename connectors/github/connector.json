@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "github",
+  "label": "GitHub",
+  "description": "Use GitHub repository and issue information through GitHub MCP.",
+  "transport": "streamable-http",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "auth": "oauth",
+  "docs_url": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server"
+}
