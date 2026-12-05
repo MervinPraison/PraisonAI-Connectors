@@ -5,7 +5,7 @@ A connector lets your AI assistant use an external service through Model Context
 ## Connect a service
 
 1. Choose a service from the list below.
-2. Open [Setup by assistant](docs/install.md) and select your assistant.
+2. Download `snippets.zip` from the [latest release](https://github.com/MervinPraison/PraisonAI-Connectors/releases/latest), then select your assistant in [Setup by assistant](docs/install.md).
 3. Add the connection, sign in if required, then check that the service and its tools appear.
 4. Try a documented read-only request before enabling other actions.
 

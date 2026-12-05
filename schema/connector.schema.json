@@ -20,16 +20,19 @@
     "id": {
       "type": "string",
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "not": {"pattern": "[^a-z0-9-]"},
       "maxLength": 48
     },
     "label": {
       "type": "string",
       "minLength": 1,
+      "pattern": "\\S",
       "maxLength": 80
     },
     "description": {
       "type": "string",
       "minLength": 1,
+      "pattern": "\\S",
       "maxLength": 240
     },
     "transport": {

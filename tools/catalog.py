@@ -11,7 +11,9 @@ from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parents[1]
-HOST = re.compile(r"(?=.{1,253}$)[a-z0-9][a-z0-9.-]*\.[a-z]{2,63}", re.IGNORECASE)
+DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.IGNORECASE | re.ASCII)
+DNS_SUFFIX = re.compile(r"[a-z]{2,63}|xn--[a-z0-9-]+", re.IGNORECASE | re.ASCII)
+WINDOWS_DEVICE = re.compile(r"con|prn|aux|nul|(?:com|lpt)[1-9]")
 
 
 def unique_keys(items):
@@ -24,23 +26,27 @@ def unique_keys(items):
 
 
 def load_json(path):
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+    json.dumps(data, ensure_ascii=False).encode("utf-8")
+    return data
 
 
 def validated_url(value):
     parsed = urlsplit(value)
+    hostname = parsed.hostname or ""
+    labels = hostname.split(".")
     if (
         parsed.scheme != "https"
-        or not parsed.hostname
-        or not HOST.fullmatch(parsed.hostname)
-        or parsed.port not in {None, 443}
-        or parsed.username is not None
-        or parsed.query
-        or parsed.fragment
-        or "\\" in value
-        or any(char.isspace() or ord(char) < 32 for char in value)
+        or len(hostname) > 253
+        or len(labels) < 2
+        or not all(DNS_LABEL.fullmatch(label) for label in labels)
+        or not DNS_SUFFIX.fullmatch(labels[-1])
+        or parsed.netloc.lower() not in {hostname, f"{hostname}:443"}
+        or any(char in value for char in '?#\\<>"{}`|^')
+        or any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in value)
+        or re.search(r"%(?![0-9a-fA-F]{2})", value)
     ):
-        raise ValueError("expected a public HTTPS URL without credentials, query, or fragment")
+        raise ValueError("expected an HTTPS hostname and path without credentials, query, or fragment")
 
 
 def load_catalog(root):
@@ -57,8 +63,8 @@ def load_catalog(root):
                 field = ".".join(map(str, error.path)) or "manifest"
                 raise ValueError(f"{field}: {error.message}")
             connector_id = manifest["id"]
-            if connector_id != folder.name or connector_id in catalog:
-                raise ValueError("connector ID must be unique and match its folder")
+            if connector_id != folder.name or connector_id in catalog or WINDOWS_DEVICE.fullmatch(connector_id):
+                raise ValueError("connector ID must be unique, portable, and match its folder")
             for field in ("url", "docs_url"):
                 try:
                     validated_url(manifest[field])
@@ -86,11 +92,12 @@ TARGETS = sorted(TOML_TARGETS | URL_KEYS.keys() | {"claude-code", "hermes", "ope
 def render(manifest, target):
     connector_id, url = manifest["id"], manifest["url"]
     if target in TOML_TARGETS:
-        return "toml", f"[mcp_servers.{connector_id}]\nurl = {json.dumps(url)}\n"
+        return "toml", f"[mcp_servers.{connector_id}]\nurl = {json.dumps(url, ensure_ascii=False)}\n"
     if target == "openclaw":
-        return "json", json_text({"mcp": {"servers": {
-            connector_id: {"url": url, "transport": "streamable-http"},
-        }}})
+        entry = {"url": url, "transport": "streamable-http"}
+        if manifest["auth"] == "oauth":
+            entry["auth"] = "oauth"
+        return "json", json_text({"mcp": {"servers": {connector_id: entry}}})
     if target == "hermes":
         entry = {"url": url, "trust": "untrusted"}
         if manifest["auth"] == "oauth":
@@ -107,6 +114,14 @@ def build(catalog, output):
         for target in TARGETS:
             extension, content = render(manifest, target)
             files[Path("snippets", target, f"{connector_id}.{extension}")] = content
+    expected_files = {*files, Path("snippets.zip"), Path("SHA256SUMS")}
+    expected_dirs = {directory for path in expected_files for directory in path.parents}
+    if output.resolve().is_relative_to((ROOT / "connectors").resolve()):
+        raise ValueError("Build output must be outside the connectors source directory")
+    for path in output.rglob("*"):
+        expected = expected_dirs if path.is_dir() else expected_files
+        if path.is_symlink() or path.relative_to(output) not in expected:
+            raise ValueError(f"{output}: use an output directory without stale or unexpected files")
     checksums = []
     for path, content in sorted(files.items(), key=lambda item: item[0].as_posix()):
         data = content.encode("utf-8")

@@ -2,6 +2,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
+
+from jsonschema import Draft202012Validator
 
 from tools.catalog import ROOT, TARGETS, build, load_catalog, render, unique_keys, validated_url
 
@@ -39,7 +42,10 @@ class CatalogTests(unittest.TestCase):
                         continue
                     parsed = json.loads(rendered)
                     if target == "openclaw":
-                        self.assertEqual(parsed["mcp"]["servers"][key], {"url": url, "transport": "streamable-http"})
+                        expected = {"url": url, "transport": "streamable-http"}
+                        if manifest["auth"] == "oauth":
+                            expected["auth"] = "oauth"
+                        self.assertEqual(parsed["mcp"]["servers"][key], expected)
                     elif target == "hermes":
                         entry = parsed["mcp_servers"][key]
                         self.assertEqual(entry["trust"], "untrusted")
@@ -53,9 +59,28 @@ class CatalogTests(unittest.TestCase):
     def test_duplicate_fields_and_bad_urls_fail(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             json.loads('{"id":"example","id":"again"}', object_pairs_hook=unique_keys)
-        for url in ("http://example.org/mcp", "https://example.org/mcp?a=b", "https://example.org:8443/path"):
+        for url in (
+            "http://example.org/mcp", "https://example.org/mcp?a=b", "https://example.org:8443/path",
+            "https://example..org/mcp", "https://example.org:/mcp", "https://example.org/mcp?",
+            "https://example.org/mcp#", "https://example.org/docs%2", "https://example.org/with space",
+        ):
             with self.subTest(url=url), self.assertRaises(ValueError):
                 validated_url(url)
+
+    def test_unicode_urls_generate_valid_toml(self):
+        endpoint = "https://example.org:443/docs/📘"
+        validated_url(endpoint)
+        for target in ("codex", "grok-terminal"):
+            _, output = render({**self.catalog["openai-docs"], "url": endpoint}, target)
+            self.assertIn(endpoint, output)
+            if tomllib:
+                self.assertEqual(tomllib.loads(output)["mcp_servers"]["openai-docs"]["url"], endpoint)
+
+    def test_schema_rejects_invalid_names_and_blank_labels(self):
+        validator = Draft202012Validator(json.loads((ROOT / "schema/connector.schema.json").read_text("utf-8")))
+        for patch in ({"id": "sample\n"}, {"label": "  "}, {"description": "\t"}):
+            with self.subTest(patch=patch):
+                self.assertFalse(validator.is_valid({**self.catalog["openai-docs"], **patch}))
 
     def test_release_build_is_deterministic(self):
         def contents(folder):
@@ -67,3 +92,16 @@ class CatalogTests(unittest.TestCase):
             build(self.catalog, second)
             self.assertEqual(contents(first), contents(second))
             self.assertIn("catalog.json", (first / "SHA256SUMS").read_text())
+            with ZipFile(first / "snippets.zip") as archive:
+                self.assertEqual(len(archive.namelist()), len(self.catalog) * len(TARGETS))
+
+    def test_reused_output_rejects_stale_snippets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            build(self.catalog, output)
+            catalog = dict(self.catalog)
+            catalog.pop("linear")
+            original_checksums = (output / "SHA256SUMS").read_bytes()
+            with self.assertRaisesRegex(ValueError, "stale"):
+                build(catalog, output)
+            self.assertEqual((output / "SHA256SUMS").read_bytes(), original_checksums)

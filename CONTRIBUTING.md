@@ -12,3 +12,5 @@ python -m tools.catalog build --output dist
 ```
 
 The build writes `catalog.json`, snippets by platform, and `SHA256SUMS`. The catalog is sorted by connector ID and can be bundled in consumers for offline lookup. Credentials and host approval policies belong in client settings. Keep vendor branding and private setup information out of the manifests.
+
+If a connector ID was removed or renamed, use a fresh output directory. Catalog validation checks the manifest and URL syntax offline. Use the vendor documentation to verify that the endpoint is public and that the authentication mode applies to the client.
