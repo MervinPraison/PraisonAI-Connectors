@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "floo",
+  "label": "Floo",
+  "description": "Manage Floo web apps, deployments, and project resources through MCP.",
+  "transport": "streamable-http",
+  "url": "https://api.getfloo.com/mcp",
+  "auth": "oauth",
+  "docs_url": "https://getfloo.com/docs/guides/mcp"
+}
