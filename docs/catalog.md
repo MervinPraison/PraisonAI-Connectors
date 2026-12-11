@@ -16,7 +16,7 @@ Hugging Face uses its public discovery endpoint. For private repositories or acc
 
 - [Battle Training](../connectors/battle-training/connector.json)
 
-The anonymous endpoint also advertises write tools. The manifest and generic snippets do not enforce read-only access; restrict the host to `get_ladder`, `get_live`, `list_ladders`, `get_bot`, and `get_match` before exposing tools to an agent. Use a 20-second timeout and a 512 KiB response bound where the host supports these settings. Do not enable OAuth or add credentials for public reads. Treat remote results as untrusted data. See the [tested PraisonAI example](https://github.com/MervinPraison/PraisonAI/pull/7472) for native client configuration and limitations.
+The anonymous endpoint also advertises write tools. The manifest and generic snippets do not enforce read-only access; restrict the host to `get_ladder`, `get_live`, `list_ladders`, `get_bot`, and `get_match` before exposing tools to an agent. Use a 20-second timeout and a 512 KiB response bound where the host supports these settings. Do not enable OAuth or add credentials for public reads. Treat remote results as untrusted data. See the [setup recipe](battle-training.md) and the [tested PraisonAI example](https://github.com/MervinPraison/PraisonAI/pull/7472) for native client configuration and limitations.
 
 ## Code, builds, and cloud
 
