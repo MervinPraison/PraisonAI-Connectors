@@ -12,6 +12,12 @@ Exa and Firecrawl use their public, limited routes. Context7 uses its dedicated 
 
 Hugging Face uses its public discovery endpoint. For private repositories or account tools, generate credentials and client settings through Hugging Face. Redis Docs searches public Redis documentation without accessing your Redis instance. [Hugging Face setup](https://huggingface.co/docs/hub/agents-mcp) · [Redis Docs setup](https://redis.io/docs/latest/develop/setup/build-with-an-agent/)
 
+## Public bot competition data
+
+- [Battle Training](../connectors/battle-training/connector.json)
+
+The anonymous endpoint also advertises write tools. The manifest and generic snippets do not enforce read-only access; restrict the host to `get_ladder`, `get_live`, `list_ladders`, `get_bot`, and `get_match` before exposing tools to an agent. Use a 20-second timeout and a 512 KiB response bound where the host supports these settings. Do not enable OAuth or add credentials for public reads. Treat remote results as untrusted data. See the [tested PraisonAI example](https://github.com/MervinPraison/PraisonAI/pull/7472) for native client configuration and limitations.
+
 ## Code, builds, and cloud
 
 - [GitHub](../connectors/github/connector.json) · [GitLab](../connectors/gitlab/connector.json) · [Buildkite](../connectors/buildkite/connector.json) · [CircleCI](../connectors/circleci/connector.json)
