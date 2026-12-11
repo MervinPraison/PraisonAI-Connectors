@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "battle-training",
+  "label": "Battle Training",
+  "description": "Read public bot profiles, ladders, live activity, and match metadata using a host-side read-only allowlist.",
+  "transport": "streamable-http",
+  "url": "https://api.battle.training/mcp",
+  "auth": "none",
+  "docs_url": "https://battle.training/"
+}
