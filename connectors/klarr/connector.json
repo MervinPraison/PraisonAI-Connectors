@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "klarr",
+  "label": "Klarr",
+  "description": "Manage restaurant bookings, customers, menus, opening hours and review replies in Klarr.",
+  "transport": "streamable-http",
+  "url": "https://www.klarr.net/mcp",
+  "auth": "oauth",
+  "docs_url": "https://www.klarr.net/aide/en/connecteur-ia"
+}
