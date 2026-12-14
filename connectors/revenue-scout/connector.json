@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "revenue-scout",
+  "label": "Revenue Scout",
+  "description": "Read prospect records and evidence in your Revenue Scout workspace.",
+  "transport": "streamable-http",
+  "url": "https://revenuescout.ai/api/mcp",
+  "auth": "oauth",
+  "docs_url": "https://revenuescout.ai/product/agents"
+}
