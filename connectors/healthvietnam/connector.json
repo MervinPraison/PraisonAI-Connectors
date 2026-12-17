@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "healthvietnam",
+  "label": "Health Vietnam",
+  "description": "Read-only clinical and nutrition MCP server with 6 tools, 37 deterministic health calculators (including WHO Asia-Pacific BMI/TDEE and CKD-EPI 2021 eGFR), and multilingual guides across 15 languages (no PHI, non-diagnostic).",
+  "transport": "streamable-http",
+  "url": "https://healthvietnam.com/mcp",
+  "auth": "none",
+  "docs_url": "https://github.com/healthvietnam/healthvietnam.com"
+}

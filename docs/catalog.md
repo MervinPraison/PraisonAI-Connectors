@@ -6,11 +6,11 @@ Choose a service below, then use its connector ID in the [setup guide for your a
 
 - [OpenAI Docs](../connectors/openai-docs/connector.json) · [Microsoft Learn](../connectors/microsoft-learn/connector.json) · [AWS Knowledge](../connectors/aws-knowledge/connector.json) · [Twilio Docs](../connectors/twilio-docs/connector.json) · [Mintlify Docs](../connectors/mintlify-docs/connector.json)
 - [DeepWiki](../connectors/deepwiki/connector.json) · [Context7](../connectors/context7/connector.json) · [Exa](../connectors/exa/connector.json) · [Firecrawl](../connectors/firecrawl/connector.json) · [Tavily](../connectors/tavily/connector.json)
-- [Hugging Face](../connectors/hugging-face/connector.json) · [Redis Docs](../connectors/redis-docs/connector.json)
+- [Health Vietnam](../connectors/healthvietnam/connector.json) · [Hugging Face](../connectors/hugging-face/connector.json) · [Redis Docs](../connectors/redis-docs/connector.json)
 
 Exa and Firecrawl use their public, limited routes. Context7 uses its dedicated OAuth route. Twilio Docs provides documentation lookup. For Apify, choose the Actor you intend to use and confirm its input and billing before running it. [Exa setup](https://exa.ai/mcp) · [Firecrawl setup](https://docs.firecrawl.dev/mcp-server) · [Apify setup](https://docs.apify.com/mcp)
 
-Hugging Face uses its public discovery endpoint. For private repositories or account tools, generate credentials and client settings through Hugging Face. Redis Docs searches public Redis documentation without accessing your Redis instance. [Hugging Face setup](https://huggingface.co/docs/hub/agents-mcp) · [Redis Docs setup](https://redis.io/docs/latest/develop/setup/build-with-an-agent/)
+Health Vietnam exposes a read-only public endpoint (`CC BY 4.0`, informational and non-diagnostic, zero PHI). Hugging Face uses its public discovery endpoint. For private repositories or account tools, generate credentials and client settings through Hugging Face. Redis Docs searches public Redis documentation without accessing your Redis instance. [Health Vietnam setup](https://github.com/healthvietnam/healthvietnam.com) · [Hugging Face setup](https://huggingface.co/docs/hub/agents-mcp) · [Redis Docs setup](https://redis.io/docs/latest/develop/setup/build-with-an-agent/)
 
 ## Code, builds, and cloud
 
