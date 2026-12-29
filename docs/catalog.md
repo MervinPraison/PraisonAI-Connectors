@@ -14,7 +14,7 @@ Hugging Face uses its public discovery endpoint. For private repositories or acc
 
 ## Code, builds, and cloud
 
-- [GitHub](../connectors/github/connector.json) · [GitLab](../connectors/gitlab/connector.json) · [Buildkite](../connectors/buildkite/connector.json) · [CircleCI](../connectors/circleci/connector.json)
+- [GitHub](../connectors/github/connector.json) · [GitLab](../connectors/gitlab/connector.json) · [Buildkite](../connectors/buildkite/connector.json) · [CircleCI](../connectors/circleci/connector.json) · [Depot](../connectors/depot/connector.json)
 - [Cloudflare](../connectors/cloudflare/connector.json) · [DigitalOcean](../connectors/digitalocean/connector.json) · [Floo](../connectors/floo/connector.json) · [Heroku](../connectors/heroku/connector.json) · [Netlify](../connectors/netlify/connector.json) · [Railway](../connectors/railway/connector.json) · [Render](../connectors/render/connector.json) · [Vercel](../connectors/vercel/connector.json)
 - [Datadog US1](../connectors/datadog-us1/connector.json) · [Grafana Cloud](../connectors/grafana-cloud/connector.json) · [LogBrew](../connectors/logbrew/connector.json) · [PagerDuty](../connectors/pagerduty/connector.json) · [Sentry](../connectors/sentry/connector.json)
 
