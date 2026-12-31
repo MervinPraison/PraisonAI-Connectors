@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "atomic-mail",
+  "label": "Atomic Mail",
+  "description": "Search an agent’s email inbox and read messages. Sending and replying require the mail.send scope.",
+  "transport": "streamable-http",
+  "url": "https://mcp.atomicmail.ai/mcp",
+  "auth": "oauth",
+  "docs_url": "https://docs.atomicmail.ai/mcp-remote"
+}

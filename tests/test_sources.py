@@ -38,6 +38,17 @@ class SourceTests(unittest.TestCase):
                          "https://registry.modelcontextprotocol.io/v0.1/servers/org.example%2Fmcp/versions/1.0.0")
         self.assertTrue(registry_url(SOURCE["name"], "1.0.0+test").endswith("/versions/1.0.0%2Btest"))
 
+    def test_github_publisher_case_is_preserved(self):
+        name = "io.github.Example-Org/mcp"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            directory = root / "upstreams"
+            directory.mkdir()
+            (directory / "example.json").write_text(json.dumps({**SOURCE, "name": name}), encoding="utf-8")
+            source = load_sources(root, {"example": CONNECTOR}, load_json)["example"]
+            self.assertEqual(source["name"], name)
+            self.assertIn("/io.github.Example-Org%2Fmcp/", registry_url(source["name"], source["version"]))
+
     def test_invalid_sidecars_fail_offline(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

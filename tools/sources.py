@@ -6,7 +6,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 REGISTRY = "https://registry.modelcontextprotocol.io/v0.1/servers"
 OFFICIAL = "io.modelcontextprotocol.registry/official"
-NAME = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)+/[a-z0-9][a-z0-9._-]*")
+NAME = re.compile(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)+/[a-z0-9][a-z0-9._-]*")
 VERSION = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+-]{0,127}")
 REPOSITORY = re.compile(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}")
 MAX_RESPONSE_BYTES = 512 * 1024
