@@ -52,7 +52,7 @@ Contentful requires the MCP app in the target space and environment. Webflow aut
 
 Figma requires a client in its supported catalog. Follow its installation instructions for your assistant. Figma recommends its official plugin for the Codex app. [Figma supported clients](https://developers.figma.com/docs/figma-mcp-server/) · [Figma setup](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/)
 
-MartLLM signs in through OAuth with dynamic client registration, so no API key goes into client settings. Its tools spend your prepaid balance on each picture, video, song or voice-over they make. Ask for the `quote` tool first to see the price, and keep approval prompts enabled. [MartLLM setup](https://martllm.com/docs/mcp)
+MartLLM signs in through OAuth with dynamic client registration, so no API key goes into client settings. Its tools spend your prepaid balance on each picture, video, song, voice-over or 3D model they make. The `quote` tool shows a price first, but a quoted price is not a limit: send `max_cost` to cap what one call can cost. Some tools act in your other accounts and can schedule recurring spending: they build Facebook ad campaigns (created paused), post to connected services, call other services with keys you save on MartLLM, and the Ads Studio tools can make new ads on a schedule, each run billed to your balance. Ads Studio tools take `dry_run`, which shows the price of a run and of a month without spending. You can set how much each app may spend a month, or disconnect it, on the Connected apps page (`martllm.com/dashboard/apps`). Keep approval prompts enabled. [MartLLM setup](https://martllm.com/docs/mcp)
 
 ## Forms and marketing
 
