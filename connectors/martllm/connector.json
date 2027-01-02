@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "martllm",
   "label": "MartLLM",
-  "description": "Find a picture, video, music or speech model, see its price, and make the file, billed to your prepaid MartLLM balance.",
+  "description": "Make pictures, video, music, speech and 3D models, billed to a prepaid MartLLM balance. Also has tools to manage Facebook ads, schedule new ads, post to connected services and call them with keys you save.",
   "transport": "streamable-http",
   "url": "https://api.martllm.com/mcp/connect",
   "auth": "oauth",
